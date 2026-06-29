@@ -1,27 +1,32 @@
+import java.util.Random;
+
 public class Main {
-
-
     public static void main(String[] args) {
 
-        String employeeName = "Анна";
-        String jobTitle = "Шаурма-мастер";
-        int salaryRate = 2500;
-        int shiftsAmount = 10;
-        int bonusAmount = 4000;
-        int fineAmount = 300;
-        int unitPrice = 350;
-        int soldQuantity = 2500;
+        Random random = new Random();
 
-        int salaryWithoutBonus = shiftsAmount * salaryRate;
-        int totalSalary = salaryWithoutBonus + bonusAmount - fineAmount;
-        int revenue = soldQuantity * unitPrice;
+        int age = random.nextInt(100);
 
-        System.out.println("Сотрудник: " + employeeName);
-        System.out.println("Должность: " + jobTitle);
-        System.out.println("Оплата за смены: " + salaryWithoutBonus);
-        System.out.println("Премия: " + bonusAmount);
-        System.out.println("Штраф: " + fineAmount);
-        System.out.println("Итоговая зарплата: " + totalSalary);
-        System.out.println("Шаурм-выручка: " + revenue);
+        double moneyAmount = random.nextDouble() * 200000;
+        double contribution = moneyAmount * 0.075;
+
+        boolean hasInvitation = false;
+        boolean isBlacklisted = false;
+
+        boolean isAdult = age >= 18;
+        boolean hasInvitationOrEnoughMoney = hasInvitation || (moneyAmount > 50000);
+        boolean isNotBlacklisted = !isBlacklisted;
+        boolean isAllowed = isAdult && hasInvitationOrEnoughMoney && isNotBlacklisted;
+
+
+        System.out.println("Возраст: " + age);
+        System.out.println("Сумма на счёте: " + Math.round(moneyAmount * 100.0) / 100.0);
+        System.out.println("Есть приглашение: " + hasInvitation);
+        System.out.println("В чёрном списке: " + isBlacklisted);
+        System.out.println("Совершеннолетний: " + isAdult);
+        System.out.println("Есть приглашение или денег > 50000: " + hasInvitationOrEnoughMoney);
+        System.out.println("Не в чёрном списке: " + isNotBlacklisted);
+        System.out.println("Пользователь проходит: " + isAllowed);
+        System.out.println("Обязательный добровольный взнос: " + Math.round(contribution * 100.0) / 100.0);
     }
 }
