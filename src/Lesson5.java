@@ -5,46 +5,62 @@ public class Lesson5 {
 
     public static void main(String[] args) {
 
-        // протокол ДАШБОРД
+    // Протокол ДАШБОРД
+
+        // 1. Генерация кода доступа
         String code = generateAccessCode();
-        System.out.println(isValidCode(code, 8));
+        // 2. Проверка кода
+        boolean isValid = isValidCode(code, 8);
+        System.out.println(isValid);
+        // 3. Логирование событий
         logEvent("Server protection activated");
         logEvent("Intrusion attempt detected", true);
-        int[] seeds = {42,77,13};
-        for (int i : seeds) {
-            System.out.println(generateAgentId("AGENT", i));
+        // 4. Генерация ID агентов
+        int[] seeds = {42, 77, 13};
+
+        for (int seed : seeds) {
+            System.out.println(generateAgentId("AGENT", seed));
         }
     }
 
-    // протокол ГЕНЕРАТОР
-    public static String generateAccessCode(){
-        int firstPart = Year.now().getValue();
-        int secondPart = (int) Math.pow(3, 7);
-        return firstPart + "-" + secondPart;
+    // Протокол ГЕНЕРАТОР
+    public static String generateAccessCode() {
+
+        int currentYear = Year.now().getValue();
+        int lastPart = (int) Math.pow(3, 7);
+
+        return currentYear + "-" + lastPart;
     }
 
-    // протокол ВАЛИДАТОР
-    private static boolean isValidCode(String code, int minLength){
-        return code != null && code.length() >= minLength && code.contains("-");
+    // Протокол ВАЛИДАТОР
+    private static boolean isValidCode(String code, int minLength) {
+
+        return code != null
+                && code.length() >= minLength
+                && code.contains("-");
     }
 
-    // протокол ЛОГГЕР
-    public static void logEvent(String message){
+    // Протокол ЛОГГЕР
+    public static void logEvent(String message) {
         System.out.println("[INFO] {" + message + "}");
     }
 
-    public static void logEvent(String message, boolean isCritical){
+    public static void logEvent(String message, boolean isCritical) {
+
         if (isCritical) {
             System.out.println("[CRITICAL] {" + message + "}");
-            return;
+        } else {
+            logEvent(message);
         }
-        logEvent(message);
     }
 
-    // протокол РАНДОМАЙЗЕР
-    public static String generateAgentId(String prefix, int seed){
+    // Протокол РАНДОМАЙЗЕР
+    public static String generateAgentId(String prefix, int seed) {
+
         Random random = new Random(seed);
-        int num = random.nextInt(9999 - 1000 + 1) + 1000;
-        return "{" + prefix + "}" + "-" + "{" + num + "}";
+
+        int number = random.nextInt(9000) + 1000;
+
+        return "{" + prefix + "}-{" + number + "}";
     }
 }
